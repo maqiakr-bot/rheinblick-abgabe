@@ -1,0 +1,22 @@
+===== A07 SPEICHERANALYSE =====
+2026-12-19T21:51:24+01:00
+===== WSL DATEISYSTEM =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.8G  953G   1% /
+===== DOCKER SPEICHERVERBRAUCH =====
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          14        3         3.294GB   1.539GB (46%)
+Containers      6         3         356.4kB   172kB (48%)
+Local Volumes   9         6         848.5MB   217MB (25%)
+Build Cache     20        0         92.64MB   158.4kB
+===== LOGS =====
+224K	logs
+===== BACKUP SPEICHERVERBRAUCH =====
+91M	/home/skyeredstudent/rheinblick-sicherungen
+===== MASSNAHMENPLAN =====
+Unbenutzte Images einzeln bewerten.
+Rueckfallversionen 1.0 und 1.1 behalten.
+Logrotation kontrollieren.
+Backup-Aufbewahrung anhand des Sicherungsplans pruefen.
+Keine pauschale Volume-Loeschung.
+Keine Bereinigung erforderlich ohne tatsaechlichen Speicherengpass.

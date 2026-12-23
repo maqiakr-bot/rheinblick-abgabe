@@ -1,0 +1,9 @@
+ABGABEKONTROLLE
+Git-Stand: 74101dc
+11 Word-Dokumente, 11 CSV-Pflichtdateien, 8 TXT-Pflichtdateien
+7 Betriebsskripte, 15 Folien, 139 Screenshot-Dateien
+15 Administrationsfaelle, 30 technische Tests, 11 Fehlerfaelle
+Zwei referenzierte und lokal gepruefte Logberichte.
+Keine .git-Datenbank, echten Secret-Dateien, privaten Schluesseldateien oder Backuparchive kopiert.
+Erreichbare Historie und PEM-Marker automatisiert geprueft; manuelle Kontrolle bestaetigt.
+Technische Projektarbeit abgeschlossen. Formale Pruefungsabnahme und Vortrag ausstehend.

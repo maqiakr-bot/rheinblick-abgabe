@@ -1,0 +1,12 @@
+=== AP 8 Persistenz-Test (2026-12-18T07:21:28+01:00) ===
+--- docker volume ls ---
+DRIVER    VOLUME NAME
+local     rheinblick_portal_mariadb_data
+local     rheinblick_portal_nginx_logs
+local     rheinblick_portal_wordpress_data
+--- Marker in wordpress_data schreiben ---
+persist-ok-2026-12-18T06:21:28+00:00
+--- Recreate Stack ---
+--- Marker nach Recreate pruefen ---
+persist-ok-2026-12-18T06:21:28+00:00
+--- Marker wieder aufraumen ---

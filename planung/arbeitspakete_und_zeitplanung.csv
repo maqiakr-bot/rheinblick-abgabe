@@ -1,0 +1,11 @@
+﻿Arbeitspaket_ID,Arbeitspaket,Abhaengigkeit,Geplanter_Beginn,Geplantes_Ende,Geplanter_Aufwand,Tatsaechlicher_Aufwand,Status,Ergebnis,Abweichung_und_Begruendung
+AP01,Ausgangssituation Architektur und Zeitplanung,keine,Tag 01,Tag 02,8h,Nicht erfasst,Abgeschlossen,"Architektur, Planung und schriftliche Projektdokumentation erstellt",Ist-Zeit nicht erfasst; urspruengliche Planzeiten unveraendert
+AP02,Arbeitsgeraet WSL2 Docker Desktop und Firewall,AP01,Tag 02,Tag 04,10h,Nicht erfasst,Abgeschlossen,"Windows, WSL2, Docker Desktop und Firewall geprueft",Automatischer Wiederanlauf nach Windows-Anmeldung abgesichert
+AP03,Git und Konfigurationsverwaltung,AP02,Tag 04,Tag 05,6h,Nicht erfasst,Abgeschlossen,Git und Konfigurationsverwaltung eingerichtet,Schluesselrotation und Bereinigung der Git-Historie erforderlich
+AP04,Compose Grundgeruest und eigenes Nginx Image,AP02 AP03,Tag 05,Tag 08,14h,Nicht erfasst,Abgeschlossen,Compose-Stack und eigene Nginx-Images erstellt,Version 1.1 getestet und Rollback auf 1.0 durchgefuehrt
+AP05,Netzwerke Volumes Persistenz und Secrets,AP04,Tag 08,Tag 10,10h,Nicht erfasst,Abgeschlossen,"Netzwerktrennung, Persistenz und Secrets getestet",Secret-Dateiberechtigungen angepasst
+AP06,Interne CA und HTTPS auf Reverse Proxy,AP04,Tag 10,Tag 12,12h,Nicht erfasst,Abgeschlossen,Interne CA und HTTPS erfolgreich getestet,TLS-Zertifikate und private Schluessel erneuert
+AP07,Healthchecks Limits Logs und Skripte 01-07,AP05 AP06,Tag 12,Tag 15,16h,Nicht erfasst,Abgeschlossen,"Healthchecks, Ressourcenlimits, Logs und Automatisierung getestet",Healthchecks korrigiert und Host-Autostart ergaenzt
+AP08,Backup Restore Update und Rollback,AP05 AP06 AP07,Tag 15,Tag 17,12h,Nicht erfasst,Abgeschlossen,"Backup, isolierter Restore und Rollback erfolgreich",Backup-Pipeline korrigiert und Restore getrennt aufgebaut
+AP09,15 Adminfaelle 25 Tests und 8 Fehlerfaelle,AP07 AP08,Tag 17,Tag 19,14h,Nicht erfasst,Abgeschlossen,"15 Adminfaelle, 30 Tests und 11 Fehler dokumentiert",Testumfang gegenueber der urspruenglichen Planung erweitert
+AP10,Dokumentation Uebergabe und Praesentation,AP01-AP09,Tag 19,Tag 20,10h,Nicht erfasst,Abgeschlossen,"Dokumentation, Praesentation, Nachweise und kontrolliertes Abgabepaket vorbereitet",Vortrag und formale Pruefungsabnahme ausstehend; Ist-Zeit nicht erfasst

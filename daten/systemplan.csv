@@ -1,0 +1,7 @@
+﻿System_oder_Komponente;Rolle;Betriebssystem_oder_Image;Version_oder_Tag;CPU;RAM_MB;Speicher_GB;Verantwortliche_Funktion;Status;Bemerkung
+Windows-Arbeitsgerät;Host;Windows 11 Pro;10.0.26300;"Intel Core i5-8265U; 8 logische Prozessoren";ca. 16056 MiB;Nicht separat gemessen;Systemadministration;Betriebsbereit;"15,68 GiB RAM; siehe finaler Systemnachweis"
+Ubuntu;WSL-Arbeitsumgebung;Ubuntu 26.04.1 LTS;WSL 2.7.12.0;WSL 2;Dynamisch;1007 GiB virtuelles Dateisystem;Systemadministration;Betriebsbereit;953 GiB verfügbar laut Speicherprüfung
+Docker Desktop;Containerplattform;Docker Engine;29.9.3;8;7780;Gemeinsamer Docker-Datenträger;Systemadministration;Betriebsbereit;Storage-Treiber: overlayfs
+reverse-proxy;Reverse Proxy, HTTP-Weiterleitung und TLS-Terminierung;rheinblick/nginx-proxy:1.0;1.0;0.5;256;Siehe Volumeplan;Systemadministration;healthy;"Feste Image-Version; Ressourcenlimits aktiv"
+portal;Internes WordPress-Unternehmensportal;wordpress:6.9.4-php8.3-apache;6.9.4-php8.3-apache;1.0;512;Siehe Volumeplan;Systemadministration;healthy;"Feste Image-Version; Ressourcenlimits aktiv"
+database;Persistente MariaDB-Datenbank;mariadb:11.4.12;11.4.12;1.0;512;Siehe Volumeplan;Systemadministration;healthy;"Feste Image-Version; Ressourcenlimits aktiv"

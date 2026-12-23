@@ -1,0 +1,116 @@
+name: rheinblick_portal
+services:
+  database:
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: rheinblick_portal
+      MARIADB_PASSWORD_FILE: /run/secrets/db_user_password
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+      MARIADB_USER: portaluser
+    image: mariadb:11.4.12
+    labels:
+      com.rheinblick.component: database
+      com.rheinblick.owner: junior-sysadmin
+      com.rheinblick.project: docker-servicebetrieb
+    networks:
+      backend_net: null
+    secrets:
+      - source: db_root_password
+        target: /run/secrets/db_root_password
+      - source: db_user_password
+        target: /run/secrets/db_user_password
+    volumes:
+      - type: volume
+        source: mariadb_data
+        target: /var/lib/mysql
+        volume: {}
+  portal:
+    restart: unless-stopped
+    environment:
+      WORDPRESS_DB_HOST: database:3306
+      WORDPRESS_DB_NAME: rheinblick_portal
+      WORDPRESS_DB_PASSWORD_FILE: /run/secrets/db_user_password
+      WORDPRESS_DB_USER: portaluser
+    image: wordpress:6.9.4-php8.3-apache
+    labels:
+      com.rheinblick.component: portal
+      com.rheinblick.owner: junior-sysadmin
+      com.rheinblick.project: docker-servicebetrieb
+    networks:
+      backend_net: null
+      frontend_net: null
+    secrets:
+      - source: db_user_password
+        target: /run/secrets/db_user_password
+    volumes:
+      - type: volume
+        source: wordpress_data
+        target: /var/www/html
+        volume: {}
+    depends_on:
+      database:
+        condition: service_started
+        required: true
+  reverse-proxy:
+    restart: unless-stopped
+    image: rheinblick/nginx-proxy:1.0
+    labels:
+      com.rheinblick.component: reverse-proxy
+      com.rheinblick.owner: junior-sysadmin
+      com.rheinblick.project: docker-servicebetrieb
+    networks:
+      frontend_net: null
+    volumes:
+      - type: volume
+        source: nginx_logs
+        target: /var/log/nginx
+        volume: {}
+    build:
+      context: /home/skyeredstudent/projekte/docker-servicebetrieb-abschlussprojekt/compose/nginx
+      dockerfile: Dockerfile
+    depends_on:
+      portal:
+        condition: service_started
+        required: true
+    ports:
+      - mode: ingress
+        target: 80
+        published: "80"
+        protocol: tcp
+networks:
+  backend_net:
+    name: rheinblick_portal_backend_net
+    driver: bridge
+  frontend_net:
+    name: rheinblick_portal_frontend_net
+    driver: bridge
+volumes:
+  mariadb_data:
+    name: rheinblick_portal_mariadb_data
+  nginx_logs:
+    name: rheinblick_portal_nginx_logs
+  wordpress_data:
+    name: rheinblick_portal_wordpress_data
+secrets:
+  db_root_password:
+    name: rheinblick_portal_db_root_password
+    file: /home/skyeredstudent/projekte/docker-servicebetrieb-abschlussprojekt/compose/secrets/db_root_password.txt
+  db_user_password:
+    name: rheinblick_portal_db_user_password
+    file: /home/skyeredstudent/projekte/docker-servicebetrieb-abschlussprojekt/compose/secrets/db_user_password.txt
+
+2026-12-19T22:23:04+01:00
+Git-Stand: 90d0b82
+Compose-Konfiguration: OK
+Verwendete Images:
+mariadb:11.4.12
+rheinblick/nginx-proxy:1.0
+wordpress:6.9.4-php8.3-apache
+Dienste:
+database
+portal
+reverse-proxy
+NAME                                IMAGE                           COMMAND                  SERVICE         CREATED       STATUS                 PORTS
+rheinblick_portal-database-1        mariadb:11.4.12                 "docker-entrypoint.s…"   database        2 hours ago   Up 2 hours (healthy)   3306/tcp
+rheinblick_portal-portal-1          wordpress:6.9.4-php8.3-apache   "docker-entrypoint.s…"   portal          2 hours ago   Up 2 hours (healthy)   80/tcp
+rheinblick_portal-reverse-proxy-1   rheinblick/nginx-proxy:1.0      "/docker-entrypoint.…"   reverse-proxy   2 hours ago   Up 2 hours (healthy)   127.0.0.1:80->80/tcp, 127.0.0.1:443->443/tcp

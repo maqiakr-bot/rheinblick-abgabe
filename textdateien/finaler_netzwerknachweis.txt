@@ -1,0 +1,24 @@
+===== NETZWERK NACHWEIS =====
+2026-12-19T21:56:13+01:00
+rheinblick_portal_frontend_net | Driver: bridge | Internal: false
+rheinblick_portal-reverse-proxy-1
+rheinblick_portal-portal-1
+
+rheinblick_portal_backend_net | Driver: bridge | Internal: false
+rheinblick_portal-database-1
+rheinblick_portal-portal-1
+
+===== ERLAUBTER ZUGRIFF NG INX AUF WORDPRESS =====
+Nginx -> WordPress: HTTP 200
+===== ERLAUBTER ZUGRIFF WORDPRESS AUF MARIADB =====
+WordPress: HTTP 200 und Datenbankverbindung OK
+===== VERBOTENER DIREKTZUGRIFF NG INX AUF MARIADB =====
+curl-Exitcode: 28
+Erfolgreiche TCP-Verbindungen: 0
+Direkter Zugriff auf Datenbank blockiert
+===== HOST PORTS PRUEFEN =====
+MariaDB: kein veroeffentlichter Host-Port
+WordPress: kein veroeffentlichter Host-Port
+80/tcp -> 127.0.0.1:80
+443/tcp -> 127.0.0.1:443
+===== NETZWERKTRENNUNG BESTANDEN =====

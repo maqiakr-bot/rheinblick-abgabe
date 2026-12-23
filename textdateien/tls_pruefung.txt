@@ -1,0 +1,19 @@
+===== TLS-PRUEFNACHWEIS =====
+2026-12-19T22:10:59.106555+01:00
+
+Ziel: Vertrauenskette und Hostnamen validieren
+
+Befehl:
+openssl verify -CAfile zertifikate/ca/ca.crt -verify_hostname portal.rheinblick.test compose/certs/portal.crt
+Ausgabe: compose/certs/portal.crt: OK
+
+HTTPS-Test mit korrektem Hostnamen und CA: 200
+
+Negativtest mit falschem Hostnamen:
+curl: (60) SSL: no alternative certificate subject name matches target hostname 'falscher-name.rheinblick.test'
+Exitcode: 60
+
+Interpretation: Falscher Hostname wird korrekt abgelehnt.
+Serverzertifikat und Laufzeitkopie stimmen überein.
+Ergebnis: TLS-Prüfungen bestanden.
+Keine privaten Schlüssel oder Passphrasen in diesem Nachweis.

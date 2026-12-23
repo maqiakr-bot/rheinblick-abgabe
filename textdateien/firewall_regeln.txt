@@ -1,0 +1,259 @@
+Regel_ID,Richtung,Protokoll,Port,Quelle,Aktion,Zweck,Test,Ergebnis
+FW-01,Inbound,TCP,80,127.0.0.1,Loopback-Bindung,HTTP Weiterleitung,Windows Listener und HTTP 301,Bestanden
+FW-02,Inbound,TCP,443,127.0.0.1,Loopback-Bindung,HTTPS Portalzugriff,Windows Listener und HTTPS 200,Bestanden
+FW-03,Inbound,TCP,3306,Keine Host-Freigabe,Nicht veroeffentlicht,MariaDB nur im Backend-Netz,Docker Port-Pruefung,Bestanden
+FW-04,Inbound,TCP,80,Keine Host-Freigabe,Nicht veroeffentlicht,WordPress nur ueber Reverse Proxy,Docker Port-Pruefung,Bestanden
+
+===== FIREWALL BEWERTUNG =====
+Alle drei Windows-Firewall-Profile aktiv.
+Wirksame DefaultInboundAction: Block.
+Keine Rheinblick-spezifischen Firewall-Regeln vorhanden.
+Keine zusaetzliche LAN-Freigabe erforderlich.
+===== WINDOWS FIREWALL NACHWEIS =====
+
+2026-12-19 22:25:05
+
+===== FIREWALL PROFILE =====
+
+
+
+Name    Enabled DefaultInboundAction DefaultOutboundAction
+
+----    ------- -------------------- ---------------------
+
+Domain     True        NotConfigured         NotConfigured
+
+Private    True        NotConfigured         NotConfigured
+
+Public     True        NotConfigured         NotConfigured
+
+
+
+
+
+
+
+===== RELEVANTE EINGEHENDE REGELN =====
+
+
+
+
+
+Name          : BranchCache - Gehosteter Cacheserver (HTTP eingehend)
+
+Aktiv         : False
+
+Aktion        : Allow
+
+Profil        : Any
+
+Protokoll     : TCP
+
+LocalPort     : 80,443
+
+RemoteAddress : Any
+
+
+
+
+
+
+
+
+
+
+
+
+
+Name          : BranchCache - Inhaltsabruf (HTTP eingehend)
+
+Aktiv         : False
+
+Aktion        : Allow
+
+Profil        : Any
+
+Protokoll     : TCP
+
+LocalPort     : 80
+
+RemoteAddress : Any
+
+
+
+
+
+
+
+
+
+
+
+
+
+Name          : Secure Socket Tunneling-Protokoll (SSTP eingehend)
+
+Aktiv         : False
+
+Aktion        : Allow
+
+Profil        : Any
+
+Protokoll     : TCP
+
+LocalPort     : 443
+
+RemoteAddress : Any
+
+
+
+
+
+
+
+
+
+
+
+
+
+Name          : com.docker.backend.exe
+
+Aktiv         : True
+
+Aktion        : Allow
+
+Profil        : Public
+
+Protokoll     : TCP
+
+LocalPort     : Any
+
+RemoteAddress : Any
+
+
+
+
+
+
+
+
+
+
+
+
+
+Name          : com.docker.backend.exe
+
+Aktiv         : True
+
+Aktion        : Allow
+
+Profil        : Public
+
+Protokoll     : UDP
+
+LocalPort     : Any
+
+RemoteAddress : Any
+
+
+
+
+
+
+
+
+
+
+
+
+
+Name          : Windows-Remoteverwaltung - Kompatibilitätsmodus (HTTP eingehend)
+
+Aktiv         : False
+
+Aktion        : Allow
+
+Profil        : Private, Public
+
+Protokoll     : TCP
+
+LocalPort     : 80
+
+RemoteAddress : LocalSubnet
+
+
+
+
+
+
+
+
+
+
+
+
+
+Name          : Windows-Remoteverwaltung - Kompatibilitätsmodus (HTTP eingehend)
+
+Aktiv         : False
+
+Aktion        : Allow
+
+Profil        : Domain
+
+Protokoll     : TCP
+
+LocalPort     : 80
+
+RemoteAddress : Any
+
+
+
+
+
+
+
+
+
+===== TCP LISTENER PORT 80 UND 443 =====
+
+
+
+LocalAddress LocalPort OwningProcess
+
+------------ --------- -------------
+
+127.0.0.1          443         14200
+
+127.0.0.1           80         14200
+
+
+
+
+
+
+
+===== WINDOWS BASISNACHWEIS =====
+Datum: 2026-12-19 22:29:09
+Windows: Microsoft Windows 11 Pro
+Build: 26300
+Systemtyp: x64-based PC
+CPU: Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz
+RAM MB: 16058
+Freier Windows-Speicher GB: 361.34
+Hypervisor aktiv: True
+Virtualisierung Firmware: False
+Docker Desktop Version: Nicht ermittelt
+===== WIRKSAME FIREWALL-PROFILE =====
+
+Name    Enabled DefaultInboundAction
+----    ------- --------------------
+Domain     True                Block
+Private    True                Block
+Public     True                Block
+
+
+
+Docker Desktop: 4.99.0.245822

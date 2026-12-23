@@ -1,0 +1,11 @@
+# BEGIN WordPress
+# Die Direktiven (Zeilen) zwischen „BEGIN WordPress“ und „END WordPress“ sind
+# dynamisch generiert und sollten nur über WordPress-Filter geändert werden.
+# Alle Änderungen an den Direktiven zwischen diesen Markierungen werden überschrieben.
+
+# END WordPress
+
+# BEGIN Rheinblick Dateizugriffsschutz
+RewriteEngine On
+RewriteRule ^wp-content/uploads(?:/.*)?$ /protected-download.php [END]
+# END Rheinblick Dateizugriffsschutz

@@ -1,0 +1,29 @@
+===== FINALER SYSTEMNACHWEIS =====
+2026-12-19T21:55:31+01:00
+Windows: Microsoft Windows 11 Pro
+Windows-Version: 10.0.26300
+CPU: Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz
+Logische Prozessoren: 8
+RAM GiB: 15.68
+===== WSL VERSION =====
+WSL-Version: 2.7.12.0
+Kernelversion: 6.18.33.2-2
+WSLg-Version: 1.0.73.2
+MSRDC-Version: 1.2.7214
+Direct3D-Version: 1.611.1-81528511
+DXCore-Version: 10.0.26100.1-240331-1435.ge-release
+Windows-Version: 10.0.26300.9974
+===== WSL DISTRIBUTIONEN =====
+  NAME              STATE           VERSION
+* Ubuntu            Running         2
+  docker-desktop    Running         2
+===== UBUNTU =====
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+===== DOCKER VERSION =====
+Client: 29.9.3 | Server: 29.9.3
+Docker Compose version v5.7.0
+===== DOCKER SYSTEMRESSOURCEN =====
+System: Docker Desktop | CPUs: 8 | RAM Bytes: 8157528064 | Storage: overlayfs
+===== DOCKER TESTCONTAINER =====
+Docker-Testcontainer erfolgreich ausgefuehrt
+===== SYSTEMTEST BESTANDEN =====

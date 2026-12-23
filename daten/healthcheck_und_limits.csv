@@ -1,0 +1,4 @@
+﻿Service;Healthcheck_Befehl;Interval;Timeout;Retries;Start_Period;Restart_Policy;CPU_Limit;RAM_Limit_MB;Erwartetes_Fehlerverhalten;Test_ID;Ergebnis
+reverse-proxy;CMD /bin/sh /usr/local/bin/proxy_healthcheck.sh;30s;10s;3;15s;unless-stopped;0.5;256;unhealthy bei nicht erreichbarem Backend;"T20; T21; T09";healthy
+portal;CMD su -s /bin/sh www-data -c '/bin/sh /usr/local/bin/portal_healthcheck.sh';30s;10s;3;30s;unless-stopped;1.0;512;unhealthy bei HTTP- oder Datenbankfehler;"T20; T21; T09";healthy
+database;CMD /bin/sh /usr/local/bin/database_healthcheck.sh;15s;5s;5;30s;unless-stopped;1.0;512;unhealthy bei fehlender Verbindung oder InnoDB;"T20; T21; T09";healthy

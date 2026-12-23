@@ -1,0 +1,9 @@
+﻿Komponente;Netzwerk;Quellbereich;Ziel;Host_Port;Container_Port;Protokoll;Veroeffentlicht_Ja_Nein;Zweck;Teststatus
+Nginx;Host/Loopback;Lokaler Client;Reverse Proxy;127.0.0.1:80;80;HTTP;"Ja; nur Loopback";Weiterleitung auf HTTPS;T16 bestanden
+Nginx;Host/Loopback;Lokaler Client;Reverse Proxy;127.0.0.1:443;443;HTTPS;"Ja; nur Loopback";Verschlüsselter Portalzugriff;T17 bestanden
+WordPress;frontend_net;Nginx;Portal;Keiner;80;HTTP;Nein;Interne Weiterleitung;T08 bestanden
+MariaDB;backend_net;WordPress;Datenbank;Keiner;3306;MariaDB/TCP;Nein;Anwendungsdatenbank;T09 bestanden
+MariaDB;Frontend zu Backend;Nginx;Datenbank;Keiner;3306;TCP;Nein;Verbotener direkter Kommunikationsweg;T10 bestanden
+MariaDB;backend_net;Windows-Host;Datenbank;Keiner;3306;TCP;Nein;Keine Host-Port-Freigabe;T11 bestanden
+WordPress;frontend_net/backend_net;Windows-Host;Portal;Keiner;80;HTTP;Nein;Zugriff ausschließlich über Reverse Proxy;T11 bestanden
+Restore-Testproxy;Getrenntes Testnetz;Lokaler Client;Restore-Testportal;8443 (Test beendet);443;HTTPS;Aktuell nein;Isolierter Wiederherstellungsnachweis;T24 bestanden

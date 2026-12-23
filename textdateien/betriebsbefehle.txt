@@ -1,0 +1,147 @@
+RHEINBLICK SERVICES GMBH
+BETRIEBSANLEITUNG - INTERNES UNTERNEHMENSPORTAL
+
+1. ARBEITSVERZEICHNIS
+
+cd ~/projekte/docker-servicebetrieb-abschlussprojekt
+
+DC=(docker compose -p rheinblick_portal -f compose/docker-compose.yml)
+
+2. START UND STOPP
+
+./skripte/01_stack_start.sh --check-only
+./skripte/01_stack_start.sh
+./skripte/02_stack_stop.sh stop
+./skripte/02_stack_stop.sh down
+
+Stop und Down sind bestaetigungspflichtig.
+Benannte Volumes bleiben erhalten.
+
+3. STATUS UND HEALTHCHECKS
+
+"${DC[@]}" config --quiet
+"${DC[@]}" ps -a
+./skripte/05_health_report.sh
+
+4. LOGS
+
+"${DC[@]}" logs --tail=100 reverse-proxy
+"${DC[@]}" logs --tail=100 portal
+"${DC[@]}" logs --tail=100 database
+
+Docker-Logs enthalten Nginx-, Apache- und MariaDB-Meldungen.
+Logrotation: JSON-File, 10 MB, maximal 3 Dateien je Container.
+Logs nur nach Pruefung auf sensible Informationen weitergeben.
+
+Auswertung zuvor exportierter Logs:
+python3 skripte/07_log_report.py LOG_ORDNER
+
+LOG_ORDNER durch den tatsaechlichen Exportordner ersetzen.
+
+5. RESSOURCEN UND SPEICHER
+
+docker stats --no-stream
+docker system df
+df -h
+du -sh logs
+du -sh "$HOME/rheinblick-sicherungen"
+
+6. NETZWERKE
+
+docker network inspect rheinblick_portal_frontend_net
+docker network inspect rheinblick_portal_backend_net
+docker port rheinblick_portal-reverse-proxy-1
+docker port rheinblick_portal-portal-1
+docker port rheinblick_portal-database-1
+
+7. VOLUMES UND IMAGES
+
+docker volume ls --filter name=rheinblick_portal_
+docker volume inspect rheinblick_portal_mariadb_data
+docker volume inspect rheinblick_portal_wordpress_data
+docker volume inspect rheinblick_portal_nginx_logs
+docker image ls rheinblick/nginx-proxy
+"${DC[@]}" config --images
+
+8. HTTPS UND ZERTIFIKATE
+
+openssl x509 -in compose/certs/portal.crt -noout -subject -issuer -dates
+
+openssl verify -CAfile zertifikate/ca/ca.crt compose/certs/portal.crt
+
+curl --cacert zertifikate/ca/ca.crt --resolve portal.rheinblick.test:443:127.0.0.1 https://portal.rheinblick.test/wp-login.php -o /dev/null -w '%{http_code}\n'
+
+9. BACKUP
+
+./skripte/03_backup.sh
+
+Sicherungspassphrase verdeckt eingeben.
+Nur vollstaendige Backups mit COMPLETE und SHA256SUMS verwenden.
+Verschluesselte Sicherungen getrennt vom Projekt aufbewahren.
+
+10. ISOLIERTER RESTORE
+
+./skripte/04_restore.sh BACKUP_ORDNER
+./skripte/04_restore.sh --import TEST_ORDNER
+
+BACKUP_ORDNER und TEST_ORDNER durch reale Pfade ersetzen.
+Restore ausschliesslich in die separate Testumgebung.
+Testportal: https://portal.rheinblick.test:8443
+
+11. WINDOWS-WIEDERANLAUF
+
+Windows-Aufgabe: RheinblickPortalAutostart
+Docker Desktop startet bei Benutzeranmeldung.
+Status der Windows-Aufgabe und Host-Autostart-Logs kontrollieren.
+
+12. MONATLICHER BETRIEBSCHECK
+
+01 - Windows-, WSL- und Docker-Versionen kontrollieren.
+02 - Status aller drei Container pruefen.
+03 - HTTP-Weiterleitung und HTTPS-Erreichbarkeit testen.
+04 - Zertifikatsgueltigkeit und Vertrauenskette pruefen.
+05 - CPU- und RAM-Verbrauch kontrollieren.
+06 - Speicherplatz und Docker-Speicherverbrauch pruefen.
+07 - Netzwerktrennung und veroeffentlichte Ports kontrollieren.
+08 - Logs auf Fehler und Warnungen pruefen.
+09 - Secret-Dateiberechtigungen und Git-Ausschluss pruefen.
+10 - Letztes Backup und Pruefsummen kontrollieren.
+11 - Isolierten Wiederherstellungstest planen und dokumentieren.
+12 - Image-Versionen, Updates und Rollback-Moeglichkeit pruefen.
+
+13. VORGEHEN BEI STOERUNGEN
+
+Ablaufendes Zertifikat:
+Rechtzeitig erneuern, SAN und Zertifikatskette pruefen,
+Zertifikat kontrolliert bereitstellen und HTTPS nachtesten.
+
+Knapp werdender Speicher:
+Verbrauch analysieren, Logrotation und Aufbewahrung pruefen.
+Keine pauschale Volume-Loeschung durchfuehren.
+
+Fehlerhaftes Backup:
+Fehlerprotokoll pruefen, Ursache beheben, Sicherung wiederholen.
+Letzte intakte Sicherung behalten und Restore testen.
+
+Containerfehler:
+Status und Logs pruefen, Ursache beheben, kontrolliert neu starten.
+Abschliessend Health Report und HTTPS-Funktionstest durchfuehren.
+
+14. SICHERHEITSREGELN
+
+Keine Passwoerter oder privaten Schluessel in Git speichern.
+Keine produktiven Volumes unkontrolliert entfernen.
+Kein docker system prune -a --volumes ausfuehren.
+Keine ungetesteten Updates automatisch produktiv uebernehmen.
+
+15. UPDATE UND ROLLBACK
+#!/usr/bin/env bash
+# Zweck: Kontrolliertes Nginx-Update und Rollback
+# Autor: skyredstudent (mit KI-Unterstuetzung)
+# Datum: 2026-12-19
+# Voraussetzungen: Docker Compose, Git, curl, gueltiges Backup
+# Beispiele:
+#   ./skripte/06_update_rollback.sh precheck BACKUP_ORDNER
+#   ./skripte/06_update_rollback.sh update BACKUP_ORDNER
+#   ./skripte/06_update_rollback.sh rollback
+#   ./skripte/06_update_rollback.sh status

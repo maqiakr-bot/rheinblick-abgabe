@@ -1,0 +1,15 @@
+===== AP15 AUTOMATISIERUNG =====
+2026-12-19T20:01:50+01:00
+Startskript Negativtest: Exitcode 2
+Startskript Vorpruefungen: Exitcode 0
+Stoppskript Negativtest: Exitcode 2
+Stoppskript stop: Exitcode 0
+Startskript Wiederanlauf: Exitcode 0
+Stoppskript down: Exitcode 0
+Vollstaendiger Wiederanlauf: Exitcode 0
+Seiten: 5 | SHA256: 0836ea2d409bba428d0fe52e060bbccaef7c3cf71488944a63322c2069728774
+Seiteninhalte: unveraendert
+PDF-Pruefsumme: identisch
+Volume-Metadaten: unveraendert
+HTTPS: 200
+Ergebnis: Alle durchgefuehrten Tests bestanden

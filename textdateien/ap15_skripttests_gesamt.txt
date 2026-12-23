@@ -1,0 +1,47 @@
+===== AP15 - GESAMTNACHWEIS SKRIPTTESTS =====
+2026-12-22T10:58:09+01:00
+===== POSITIVTESTS =====
+01 und 02 - Start und Stopp
+Startskript Negativtest: Exitcode 2
+Startskript Vorpruefungen: Exitcode 0
+Stoppskript Negativtest: Exitcode 2
+Stoppskript stop: Exitcode 0
+Startskript Wiederanlauf: Exitcode 0
+Stoppskript down: Exitcode 0
+Vollstaendiger Wiederanlauf: Exitcode 0
+03 - Backup
+===== BACKUP-INTEGRITAET BESTANDEN =====
+04 - Restore
+- Seiteninhalte identisch.
+- Upload-Pruefsummen identisch.
+- Restore HTTPS: 200.
+- Hauptportal HTTPS: 200.
+Gesamtergebnis: Praktischer Restore erfolgreich.
+05 - Health Report
+HTTP-Status: 200
+OK: Alle Pruefungen bestanden
+HTTP-Status: 200
+OK: Alle Pruefungen bestanden
+06 - Update und Rollback
+Positivtest precheck: Exitcode 0
+Automatisiertes Update: Exitcode 0
+Automatisierter Rollback: Exitcode 0
+Abschliessende Statuspruefung: Exitcode 0
+07 - Log Report
+ERGEBNIS: Logauswertung erfolgreich
+===== NEGATIVTESTS =====
+===== 01 STARTSKRIPT =====
+Negativtest: BESTANDEN
+===== 02 STOPPSKRIPT =====
+Negativtest: BESTANDEN
+===== 03 BACKUP =====
+Negativtest: BESTANDEN
+===== 04 RESTORE =====
+Negativtest: BESTANDEN
+===== 05 HEALTH REPORT =====
+Negativtest: BESTANDEN
+===== 06 UPDATE UND ROLLBACK =====
+Negativtest: BESTANDEN
+===== 07 LOG REPORT =====
+Negativtest: BESTANDEN
+Gesamtergebnis: 7 Positivtests und 7 Negativtests nachgewiesen.

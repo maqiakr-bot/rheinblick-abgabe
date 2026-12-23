@@ -1,0 +1,38 @@
+RHEINBLICK - ZUORDNUNG DER ARBEITSPAKETE
+
+Die urspruengliche Planung umfasst zehn Planungsgruppen
+mit insgesamt 112 geplanten Arbeitsstunden.
+
+Aufgabenstellung AP01 -> Planungsgruppe AP01
+Aufgabenstellung AP02 -> Planungsgruppe AP02
+Aufgabenstellung AP03 -> Planungsgruppe AP02
+Aufgabenstellung AP04 -> Planungsgruppe AP03
+Aufgabenstellung AP05 -> Planungsgruppe AP04
+Aufgabenstellung AP06 -> Planungsgruppe AP04
+Aufgabenstellung AP07 -> Planungsgruppe AP05
+Aufgabenstellung AP08 -> Planungsgruppe AP05
+Aufgabenstellung AP09 -> Planungsgruppe AP05
+Aufgabenstellung AP10 -> Planungsgruppe AP06
+Aufgabenstellung AP11 -> Planungsgruppe AP07
+Aufgabenstellung AP12 -> Planungsgruppe AP07
+Aufgabenstellung AP13 -> Planungsgruppe AP08
+Aufgabenstellung AP14 -> Planungsgruppe AP08
+Aufgabenstellung AP15 -> Planungsgruppe AP07
+
+Administrationsfaelle und Tests -> Planungsgruppe AP09
+Dokumentation und Praesentation -> Planungsgruppe AP10
+
+MEILENSTEINE
+
+M01 - Arbeitsgeraet vorbereitet - Erreicht
+M02 - Docker Desktop funktionsfaehig - Erreicht
+M03 - Erster Stack-Start - Erreicht
+M04 - Persistenztest - Erreicht
+M05 - HTTPS erfolgreich - Erreicht
+M06 - Healthchecks und Automatisierung - Erreicht
+M07 - Isolierter Restore - Erreicht
+M08 - Update und Rollback - Erreicht
+M09 - Administrationsfaelle und Fehlertests - Erreicht
+M10 - Abschlussabnahme und Praesentation - Offen
+
+Tatsaechliche Arbeitsstunden wurden nicht einzeln erfasst.

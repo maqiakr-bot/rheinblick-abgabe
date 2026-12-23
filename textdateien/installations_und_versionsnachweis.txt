@@ -1,0 +1,42 @@
+Datum,Windows_Version,Systemtyp,CPU,RAM_MB,freier_Speicher_GB,Virtualisierung_aktiv,WSL_Version,Ubuntu_Version,Docker_Desktop_Version,Docker_Engine_Version,Compose_Version,Git_Version,Python_Version,OpenSSL_Version,Projektpfad,Ergebnis_der_Basispruefung
+2026-12-19T22:32:16+01:00,Microsoft Windows 11 Pro Build 26300,x64-based PC,Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz,16058,361.34,"Ja, Hypervisor aktiv und WSL2 funktionsfaehig",2.7.12.0,Ubuntu 26.04.1 LTS,4.99.0.245822,29.9.3,5.7.0,git version 2.53.0,Python 3.14.4,OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026),/home/skyeredstudent/projekte/docker-servicebetrieb-abschlussprojekt,Bestanden
+
+
+===== FINALER VERSIONSNACHWEIS =====
+2026-12-19T22:23:02+01:00
+===== FINALER SYSTEMNACHWEIS =====
+2026-12-19T21:55:31+01:00
+Windows: Microsoft Windows 11 Pro
+Windows-Version: 10.0.26300
+CPU: Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz
+Logische Prozessoren: 8
+RAM GiB: 15.68
+===== WSL VERSION =====
+WSL-Version: 2.7.12.0
+Kernelversion: 6.18.33.2-2
+WSLg-Version: 1.0.73.2
+MSRDC-Version: 1.2.7214
+Direct3D-Version: 1.611.1-81528511
+DXCore-Version: 10.0.26100.1-240331-1435.ge-release
+Windows-Version: 10.0.26300.9974
+===== WSL DISTRIBUTIONEN =====
+  NAME              STATE           VERSION
+* Ubuntu            Running         2
+  docker-desktop    Running         2
+===== UBUNTU =====
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+===== DOCKER VERSION =====
+Client: 29.9.3 | Server: 29.9.3
+Docker Compose version v5.7.0
+===== DOCKER SYSTEMRESSOURCEN =====
+System: Docker Desktop | CPUs: 8 | RAM Bytes: 8157528064 | Storage: overlayfs
+===== DOCKER TESTCONTAINER =====
+Docker-Testcontainer erfolgreich ausgefuehrt
+===== SYSTEMTEST BESTANDEN =====
+Installierte WordPress-Anwendung: 7.2
+
+===== NACHTRAG VISUAL STUDIO CODE =====
+2026-12-23T02:33:40+01:00
+1.151.1
+5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+x64

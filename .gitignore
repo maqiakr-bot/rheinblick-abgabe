@@ -1,0 +1,35 @@
+compose/.env
+compose/secrets/*.txt
+!compose/secrets/*.example
+zertifikate/ca/*.key
+zertifikate/ca/*.pem
+zertifikate/server/*.key
+*.p12
+*.pfx
+logs/*.log
+logs/*.txt
+backups/*
+!backups/.gitkeep
+screenshots/**/*.png
+screenshots/**/*.jpg
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Private TLS-Schluessel und Sicherungsdateien
+compose/certs/*.key
+compose/docker-compose.yml.bak
+
+# Lokale temporaere Dateien
+*:Zone.Identifier
+~$*
+*.tmp
+*.bak
+screenshots/**/*.webp
+htaccess-backup.txt
+
+# Lokale Laufzeitdaten
+logs/*
+!logs/.gitkeep
+zertifikate/ca/*.srl

@@ -1,0 +1,33 @@
+RHEINBLICK SERVICES GMBH
+Praktischer Backup- und Restore-Test
+Datum: 19.12.2026
+
+Backup:
+AES256-verschluesselte Sicherung von Datenbank,
+WordPress, Konfiguration und Zertifikaten.
+SHA256-Pruefsummen und Entschluesselung erfolgreich.
+
+Restore:
+Getrenntes Docker-Compose-Projekt.
+Eigene Netzwerke und Volumes.
+HTTPS-Testport 8443.
+
+Testergebnisse:
+- Datenbankverbindung erfolgreich.
+- Fuenf veroeffentlichte Seiten wiederhergestellt.
+- Testbeitraege vorhanden.
+- Seiteninhalte identisch.
+- Upload-Pruefsummen identisch.
+- Anmeldung als Anna Muster erfolgreich.
+- Test-PDF erfolgreich geoeffnet laut Benutzerbestaetigung.
+- Restore HTTPS: 200.
+- Hauptportal HTTPS: 200.
+
+Technische Importdauer: 32 Sekunden.
+RPO-Ziel: 24 Stunden.
+RTO-Ziel: 30 Minuten.
+
+Die technische Importdauer umfasst nicht die gesamte
+Vorbereitung und manuelle Funktionspruefung.
+
+Gesamtergebnis: Praktischer Restore erfolgreich.

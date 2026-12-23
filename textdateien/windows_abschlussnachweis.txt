@@ -1,0 +1,22 @@
+﻿===== WINDOWS BASISNACHWEIS =====
+Datum: 2026-12-19 22:29:09
+Windows: Microsoft Windows 11 Pro
+Build: 26300
+Systemtyp: x64-based PC
+CPU: Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz
+RAM MB: 16058
+Freier Windows-Speicher GB: 361.34
+Hypervisor aktiv: True
+Virtualisierung Firmware: False
+Docker Desktop Version: Nicht ermittelt
+===== WIRKSAME FIREWALL-PROFILE =====
+
+Name    Enabled DefaultInboundAction
+----    ------- --------------------
+Domain     True                Block
+Private    True                Block
+Public     True                Block
+
+
+
+Docker Desktop: 4.99.0.245822

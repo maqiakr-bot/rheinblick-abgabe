@@ -1,0 +1,127 @@
+services:
+  reverse-proxy:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    image: rheinblick/nginx-proxy:1.0
+    restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
+    networks:
+      - frontend_net
+    volumes:
+      - nginx_logs:/var/log/nginx
+      - ./certs:/etc/nginx/certs:ro
+      - ../zertifikate/ca/ca.crt:/etc/nginx/health-ca.crt:ro
+      - ./healthchecks/proxy_healthcheck.sh:/usr/local/bin/proxy_healthcheck.sh:ro
+    depends_on:
+      portal:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/bin/sh", "/usr/local/bin/proxy_healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    labels:
+      com.rheinblick.project: "docker-servicebetrieb"
+      com.rheinblick.owner: "junior-sysadmin"
+      com.rheinblick.component: "reverse-proxy"
+
+  portal:
+    image: wordpress:6.9.4-php8.3-apache
+    restart: unless-stopped
+    cpus: 1.0
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      WORDPRESS_DB_HOST: database:3306
+      WORDPRESS_DB_NAME: ${MARIADB_DATABASE:-rheinblick_portal}
+      WORDPRESS_DB_USER: ${MARIADB_USER:-portaluser}
+      WORDPRESS_DB_PASSWORD_FILE: /run/secrets/db_user_password
+    secrets:
+      - db_user_password
+    networks:
+      - frontend_net
+      - backend_net
+    volumes:
+      - wordpress_data:/var/www/html
+      - ./healthchecks/portal_healthcheck.sh:/usr/local/bin/portal_healthcheck.sh:ro
+      - ./wordpress/.htaccess:/var/www/html/.htaccess:ro
+      - ./wordpress/protected-download.php:/var/www/html/protected-download.php:ro
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "su", "-s", "/bin/sh", "www-data", "-c", "/bin/sh /usr/local/bin/portal_healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      com.rheinblick.project: "docker-servicebetrieb"
+      com.rheinblick.owner: "junior-sysadmin"
+      com.rheinblick.component: "portal"
+
+  database:
+    image: mariadb:11.4.12
+    restart: unless-stopped
+    cpus: 1.0
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-rheinblick_portal}
+      MARIADB_USER: ${MARIADB_USER:-portaluser}
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+      MARIADB_PASSWORD_FILE: /run/secrets/db_user_password
+    secrets:
+      - db_root_password
+      - db_user_password
+    networks:
+      - backend_net
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./healthchecks/database_healthcheck.sh:/usr/local/bin/database_healthcheck.sh:ro
+    healthcheck:
+      test: ["CMD", "/bin/sh", "/usr/local/bin/database_healthcheck.sh"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    labels:
+      com.rheinblick.project: "docker-servicebetrieb"
+      com.rheinblick.owner: "junior-sysadmin"
+      com.rheinblick.component: "database"
+
+secrets:
+  db_root_password:
+    file: ./secrets/db_root_password.txt
+  db_user_password:
+    file: ./secrets/db_user_password.txt
+
+networks:
+  frontend_net:
+    driver: bridge
+  backend_net:
+    driver: bridge
+
+volumes:
+  mariadb_data:
+  wordpress_data:
+  nginx_logs:

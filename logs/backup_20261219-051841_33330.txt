@@ -1,0 +1,48 @@
+===== RHEINBLICK BACKUP =====
+2026-12-19T05:18:41+01:00
+===== VORPRUEFUNGEN =====
+Freier Speicher ausreichend
+===== BACKUP PASSPHRASE =====
+Sichere Backup-Passphrase: 
+Passphrase wiederholen: 
+===== PORTAL FUER BACKUP STOPPEN =====
+ Container rheinblick_portal-portal-1 Stopping 
+ Container rheinblick_portal-portal-1 Stopped 
+===== DATENBANK SICHERN =====
+===== WORDPRESS VOLUME SICHERN =====
+===== PORTAL WIEDER STARTEN =====
+ Container rheinblick_portal-database-1 Waiting 
+ Container rheinblick_portal-database-1 Healthy 
+ Container rheinblick_portal-portal-1 Starting 
+ Container rheinblick_portal-portal-1 Started 
+===== KONFIGURATION SICHERN =====
+===== ZERTIFIKATE SICHERN =====
+===== PRUEFSUMMEN ERSTELLEN =====
+datenbank.sql.gpg: OK
+konfiguration.tar.gz.gpg: OK
+wordpress.tar.gz.gpg: OK
+zertifikate.tar.gz.gpg: OK
+===== ENTSCHLUESSELUNG PRUEFEN =====
+gpg: AES256.CFB encrypted data
+gpg: encrypted with 1 passphrase
+gpg: AES256.CFB encrypted data
+gpg: encrypted with 1 passphrase
+wordpress: OK
+gpg: AES256.CFB encrypted data
+gpg: encrypted with 1 passphrase
+konfiguration: OK
+gpg: AES256.CFB encrypted data
+gpg: encrypted with 1 passphrase
+zertifikate: OK
+===== HTTPS NACHTEST =====
+HTTP-Status: 200
+===== BACKUP ERFOLGREICH =====
+total 42M
+-rw------- 1 skyeredstudent skyeredstudent   26 Dec 19 05:19 COMPLETE
+-rw------- 1 skyeredstudent skyeredstudent  351 Dec 19 05:19 SHA256SUMS
+-rw------- 1 skyeredstudent skyeredstudent 159K Dec 19 05:18 datenbank.sql.gpg
+-rw------- 1 skyeredstudent skyeredstudent 8.0K Dec 19 05:19 konfiguration.tar.gz.gpg
+-rw------- 1 skyeredstudent skyeredstudent  42M Dec 19 05:19 wordpress.tar.gz.gpg
+-rw------- 1 skyeredstudent skyeredstudent 7.1K Dec 19 05:19 zertifikate.tar.gz.gpg
+Speicherort: /home/skyeredstudent/rheinblick-sicherungen/backup-20261219-051850.kLsamg
+Protokoll: logs/backup_20261219-051841_33330.txt

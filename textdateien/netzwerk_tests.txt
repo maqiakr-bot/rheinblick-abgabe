@@ -1,0 +1,32 @@
+=== AP 7 Netzwerk-Tests (2026-12-18T07:20:54+01:00) ===
+--- docker network ls ---
+NETWORK ID     NAME                             DRIVER    SCOPE
+56feedb02906   bridge                           bridge    local
+e0d10fd53dc7   host                             host      local
+a3abf3142a64   none                             null      local
+a04886a1bf35   rheinblick_portal_backend_net    bridge    local
+33370a69a178   rheinblick_portal_frontend_net   bridge    local
+--- Netzwerke inspect (frontend_net / backend_net) ---
+>>> rheinblick_portal_backend_net
+rheinblick_portal-database-1 172.19.0.2/16
+rheinblick_portal-portal-1 172.19.0.3/16
+
+>>> rheinblick_portal_frontend_net
+rheinblick_portal-reverse-proxy-1 172.18.0.3/16
+rheinblick_portal-portal-1 172.18.0.2/16
+
+--- HTTP-Test ueber Reverse Proxy ---
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Fri, 18 Dec 2026 06:20:54 GMT
+Content-Type: text/html
+Content-Length: 615
+Last-Modified: Thu, 22 Oct 2026 08:50:51 GMT
+Connection: keep-alive
+ETag: "6ad9ce6b-267"
+Accept-Ranges: bytes
+
+--- Positivtest: portal -> database:3306 ---
+OK: database:3306 erreichbar
+--- Negativtest: reverse-proxy -> database:3306 (soll fehlschlagen) ---
+OK: isoliert / blockiert

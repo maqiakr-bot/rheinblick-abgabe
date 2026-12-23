@@ -1,0 +1,44 @@
+GIT-ABSCHLUSSNACHWEIS (vor abschliessendem Dokumentationscommit)
+Erreichbare Historie: sensible Dateinamen und private PEM-Schluesselmarker automatisiert geprueft.
+Keine Garantie fuer alle moeglichen Geheimniswerte; manuelle Kontrolle bleibt erforderlich.
+Lokales Repository bleibt geschuetzt auf dem Arbeitsgeraet; .git wird nicht kopiert.
+
+COMMITS (alle erreichbaren Refs)
+515691b docs: Abschlusspräsentation und Live-Demo-Anleitungen aktualisieren
+8feee39 docs: VS Code, Docker-Plugins und Image-Layer nachweisen
+424077f docs: Nachweisbestand und finale Abgabe aktualisieren
+435086a docs: Genehmigte Ubuntu-Version, Git-Merge und Skripttests dokumentieren
+980c49d docs(ap15): Positive und negative Skripttests zusammenfassen
+00d5796 docs(ap04): Getesteten Branch und Merge dokumentieren
+ae94248 fix: HTTPS-Portvalidierung im Health Report verbessern
+e13910a merge: Getestete HTTPS-Portvalidierung uebernehmen
+9950b2e docs: Abschlussstatus und kontrollierte Abgabe dokumentieren
+8021c15 docs: Screenshot-Nachweiszuordnung aktualisieren
+689f4e1 docs: Isolierte Restore-Testressourcen bereinigen
+1c2b38b docs: Finales Backup und Integritaetspruefung dokumentieren
+797598a docs: Abschlusspräsentation hinzufügen
+1a743c8 docs: Abschliessende Skript- und MariaDB-Pruefungen dokumentieren
+fc45cdd fix: Skripthilfen und Autorenangaben vervollstaendigen
+a3c42ae docs: Word-Projektdokumentation vervollstaendigen
+6cb342d docs: Technische Nachweise Betriebsanleitung und Meilensteine abschliessen
+90d0b82 docs: Technische Planungsdateien und Zeitplanung vervollstaendigen
+dd20a9c docs: Administrationsfaelle, 30 Tests und 11 Fehleranalysen dokumentieren
+6997b7f fix(ap11): Automatischen Wiederanlauf nach Windows-Anmeldung absichern
+fd1e51d feat(ap15): Stack-Start und Stopp automatisieren und Persistenz pruefen
+c7ba795 feat(ap14): Kontrolliertes Update und Rollback automatisieren
+92c4fb2 feat(ap14): Nginx 1.1 mit Sicherheitsheader
+22a640b feat(ap13): Verschluesseltes Backup und isolierter Restore
+5366371 feat(ap11-ap12): Healthchecks, Ressourcenlimits und Betriebsberichte
+ae9b411 fix(security): Secrets, TLS und Git-Historie absichern
+43241a1 feat(ap10-ap11): TLS-Terminierung, Redirect und Healthchecks aktivieren
+49debad feat(ap10-ap11): TLS-Terminierung, Redirect und Healthchecks aktivieren
+cf1b960 feat(ap04-ap09): Compose-Stack, Netzwerktrennung, Persistenz und Secrets-Audit dokumentieren
+d743385 feat(ap04-ap06): Secrets-Vorlagen, Compose-Grundgeruest und Nginx-Image anlegen
+0bd8f34 feat(ap02-ap03): Arbeitsgeraet, Docker-Systeminfo und Image-Pull dokumentieren
+ed23cd4 feat(ap02-ap03): Arbeitsgeraet, Docker-Systeminfo und Image-Pull dokumentieren
+2d13bd0 chore: Projektstruktur, gitignore und AP01-Planung anlegen
+
+BRANCHES
+fix/health-port-validierung
+* main
+  update-nginx-proxy

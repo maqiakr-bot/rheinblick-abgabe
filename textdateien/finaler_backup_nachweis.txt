@@ -1,0 +1,18 @@
+===== FINALER BACKUP-NACHWEIS =====
+2026-12-20T00:47:10+01:00
+Speicherort: /home/skyeredstudent/rheinblick-sicherungen/backup-20261220-004536.JVJKs3
+===== VOLLSTAENDIGKEIT =====
+COMPLETE: vorhanden
+===== SHA256 PRUEFUNG =====
+datenbank.sql.gpg: OK
+konfiguration.tar.gz.gpg: OK
+wordpress.tar.gz.gpg: OK
+zertifikate.tar.gz.gpg: OK
+===== BACKUP-GROESSE =====
+42M	/home/skyeredstudent/rheinblick-sicherungen/backup-20261220-004536.JVJKs3
+===== CONTAINERSTATUS =====
+NAMES                               STATUS
+rheinblick_portal-reverse-proxy-1   Up 4 hours (healthy)
+rheinblick_portal-portal-1          Up About a minute (healthy)
+rheinblick_portal-database-1        Up 4 hours (healthy)
+===== BACKUP-INTEGRITAET BESTANDEN =====

@@ -1,0 +1,28 @@
+=== AP 10/11 TLS & Healthcheck-Nachweis (2026-12-18T07:31:22+01:00) ===
+--- docker compose ps ---
+NAME                                IMAGE                                                                     COMMAND                  SERVICE         CREATED         STATUS                     PORTS
+rheinblick_portal-database-1        mariadb:11.4.12                                                           "docker-entrypoint.s…"   database        6 minutes ago   Up 6 minutes (healthy)     3306/tcp
+rheinblick_portal-portal-1          wordpress:6.9.4-php8.3-apache                                             "docker-entrypoint.s…"   portal          6 minutes ago   Up 6 minutes (healthy)     80/tcp
+rheinblick_portal-reverse-proxy-1   sha256:1f2935cd214e68da0198b291f27597b3f27c538c5a5f0673363ba1bf90117451   "/docker-entrypoint.…"   reverse-proxy   6 minutes ago   Up 6 minutes (unhealthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+--- nginx -t ---
+--- HTTP -> HTTPS Redirect ---
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Fri, 18 Dec 2026 06:31:22 GMT
+Content-Type: text/html
+Content-Length: 615
+Last-Modified: Thu, 22 Oct 2026 08:50:51 GMT
+Connection: keep-alive
+ETag: "6ad9ce6b-267"
+Accept-Ranges: bytes
+
+--- HTTPS Antwort (Host: portal.rheinblick.test) ---
+HTTP/1.1 500 Internal Server Error
+Server: nginx/1.30.3
+Date: Fri, 18 Dec 2026 06:31:22 GMT
+Content-Type: text/html; charset=UTF-8
+Connection: keep-alive
+X-Powered-By: PHP/8.3.31
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+

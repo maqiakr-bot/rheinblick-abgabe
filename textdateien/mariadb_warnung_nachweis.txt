@@ -1,0 +1,14 @@
+===== MARIADB WARNUNGSANALYSE =====
+2026-12-19T23:41:37+01:00
+===== URSPRUENGLICHER LOG =====
+2026-12-19T03:25:22.991984178Z 2026-12-19  3:25:22 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl kernel.io_uring_disabled has the value 2, or 1 and the user of the process is not a member of sysctl kernel.io_uring_group. (see man 2 io_uring_setup).
+2026-12-19T03:25:22.992066778Z create_uring failed: falling back to libaio
+===== AKTUELLER LOG =====
+2026-12-19 19:49:28 0 [Warning] mariadbd: io_uring_queue_init() failed with EPERM: sysctl kernel.io_uring_disabled has the value 2, or 1 and the user of the process is not a member of sysctl kernel.io_uring_group. (see man 2 io_uring_setup).
+create_uring failed: falling back to libaio
+2026-12-19 19:49:32 0 [Note] mariadbd: ready for connections.
+2026-12-19 20:42:54 443 [Warning] Access denied for user 'portaluser'@'172.18.0.3' (using password: YES)
+===== DATENBANKSTATUS =====
+running | healthy
+===== HTTPS NACHTEST =====
+HTTP-Status: 200

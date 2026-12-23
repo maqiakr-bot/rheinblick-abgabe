@@ -1,0 +1,24 @@
+===== RHEINBLICK LOG REPORT =====
+2026-12-19T04:58:27.533229+01:00
+
+Nginx: INFO=78 WARNING=0 ERROR=4
+WordPress: INFO=146 WARNING=0 ERROR=0
+MariaDB: INFO=29 WARNING=1 ERROR=0
+Docker: INFO=256 WARNING=0 ERROR=0
+
+===== GESAMTAUSWERTUNG =====
+INFO: 509
+WARNING: 1
+ERROR: 4
+
+===== HAEUFIGSTE PROBLEME =====
+Nginx: Backend-Timeout = 2
+Nginx: HTTP 504 = 2
+MariaDB: Sonstige Warnung = 1
+
+===== KONTROLLIERTE TESTEREIGNISSE =====
+Nginx: HTTP 301 = 1
+Nginx: HTTP 200 = 1
+WordPress: HTTP 200 = 1
+Testereignisse insgesamt: 3
+ERGEBNIS: Logauswertung erfolgreich

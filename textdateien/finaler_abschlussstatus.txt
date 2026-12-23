@@ -1,0 +1,23 @@
+RHEINBLICK - INTERNER ABSCHLUSSSTATUS, 22.12.2026
+Projektstatus: technisch betriebsbereit; formale Pruefungsabnahme offen.
+11 Word-Dokumente; 11 CSV-Pflichtdateien; 8 TXT-Pflichtdateien.
+30 technische Tests, 15 Administrationsfaelle und 11 Fehlerfaelle dokumentiert.
+Praesentation: 20 Minuten, 14 aktive Folien, eine Reservefolie; Git 797598a.
+Abschlussbackup: AES-256, COMPLETE, vier SHA-256-Pruefsummen OK (N97/N98).
+Restore-Testressourcen entfernt; Hauptportal healthy (N99).
+139 Bilder; 143 Indexzeilen einschliesslich 3 Dubletten und WP06 (zurueckgestellt).
+Nachweiszuordnung in Git 8021c15; letzte Nachweise N96-N103 ergaenzt.
+Ist-Zeit nicht erfasst; 112 Stunden geplant.
+Kontrollierter Abgabeexport vorbereitet. Offen: Vortrag/formale Abnahme,
+WordPress-Laufzeitversion beruecksichtigen,
+Test-CA erst nach Bewertung entfernen. OP01-OP16 beachten.
+
+Ergaenzungen vom 22.12.2026:
+Ubuntu 26.04.1 LTS laut Projektbearbeiter vom Dozenten genehmigt.
+Git-Branch kontrolliert getestet und erfolgreich gemergt.
+Merge-Commit: e13910a.
+Alle sieben Skripte positiv und negativ getestet.
+Nachweise: git_branch_merge_nachweis.txt und
+ap15_skripttests_gesamt.txt.
+Abgabeexport nach diesen Aenderungen erneut erstellen.
+Formale Pruefungsabnahme bleibt offen.

@@ -1,0 +1,68 @@
+RHEINBLICK – SCREENSHOT-ORDNUNG
+Stand: 20.12.2026
+
+Quelle: rheinblick_screenshots.zip (135 Bilddateien). Jeder Dateipfad wurde
+inventarisiert. Bilddateien wurden dekodiert, Text mittels OCR geprüft und
+ausgewählte risikorelevante Bilder zusätzlich visuell kontrolliert.
+Ordnerzuordnung nach den neun Kategorien in Kapitel 5 der Prüfungsaufgabe
+sowie den Arbeitspaketen; zusätzliche WordPress-Rollen- und Zugriffstests
+sind unter tests-fehler, Persistenz unter netzwerke-volumes, Portalansichten
+für die Demo unter live-demo abgelegt.
+
+135 Originaldateien
+3 byte-identische Dubletten (nur nummerierte Referenz übernommen)
+1 zurückgestelltes Bild (WordPress-Benutzerverwaltung: Admin-E-Mail teilweise sichtbar)
+131 unveränderte, eindeutige Bilddateien in dieser Kopie
+101 davon aus dem ursprünglichen falschen Unterordner einsortiert
+
+Neuer Ordnerbestand:
+planung: 5
+basis-docker: 9
+compose-image: 3
+netzwerke-volumes: 11
+nginx-tls: 8
+betrieb-logs: 28
+backup-restore: 20
+tests-fehler: 41
+live-demo: 6
+
+DATEINAMEN UND DOKUMENTVERWEISE
+Nxx entspricht der bereits in Word und PowerPoint verwendeten Nummer aus
+dem ursprünglichen backup-restore-Ordner. WPxx = WordPress, BDxx = Basis,
+TLSxx = TLS, CIxx = Compose/Image, PLxx = Planung. Doppelte Dateiendungen
+sind entsprechend dem tatsächlichen Bildformat normalisiert. N23 und
+N23b sind zwei verschiedene Bilder; beide bleiben erhalten.
+00_nachweisindex.csv enthält für alle 135 ursprünglichen Einträge den
+ursprünglichen Pfad, neuen Zielpfad, die Kategorie, den Status und ggf.
+Prüfbezug. Die alten Pfade in der bestehenden Word-Dokumentation bzw.
+PowerPoint bleiben über diesen Index nachvollziehbar. Bitte direkte alte
+Pfadangaben anhand des Index aktualisieren, wenn die sortierte Kopie
+den bisherigen Screenshot-Ordner ersetzt. Nummern in der Doku bleiben gleich.
+Keine Originaldatei auf dem Arbeitsgerät wurde verändert.
+
+VOR ABGABE
+- WP06 (Benutzerverwaltung) fehlt bewusst: Admin-E-Mail an dieser Stelle
+  vollständig und undurchsichtig unkenntlich machen oder die Aufnahme mit
+  einem fiktiven Konto neu erstellen, dann unter dem Soll-Pfad im Index ablegen.
+- Einige ältere Bilder zeigen Portbindungen auf 0.0.0.0 oder den Zustand
+  vor Zugriffsschutz/Sicherheitsbereinigung. Als historische Testnachweise
+  behalten, nicht als finalen Ist-Zustand ausgeben. N79, N80 und die finalen
+  TXT-Nachweise sind für den aktuellen Stand maßgeblich.
+- N18/N19/N20 dokumentieren F06; N43/N44 F08. Fehler und erfolgreiche
+  Nachtests liegen aufgrund ihres fachlichen Bezugs ggf. in verschiedenen
+  Ordnern; die Indexspalte Prüfbezug verbindet sie.
+- Der Abschlussbackup-Lauf, die Integritätsprüfung, Bereinigung der Testressourcen,
+  der PPTX-Git-Commit und die Nachweiszuordnung sind als N96–N100 ergänzt.
+  Aktueller Bestand: 139 Bilder; der vollständige Index enthält 143 Einträge
+  einschließlich der drei Dubletten und des zurückgestellten WP06.
+- live-demo enthält nur vorbereitende Portal-/Übergabenachweise,
+  keine Aufzeichnung einer tatsächlich gehaltenen Live-Demonstration.
+- Die OCR- und Sichtprüfung ist keine Garantie für vollständige
+  Geheimnisfreiheit. Persönliche Informationen, Zugangsdaten,
+  Browser-Inhalte und sensible Details nochmals lokal visuell prüfen.
+- Aus Gründen der Datensicherheit keine echten Secret-Dateien,
+  privaten Schlüssel, echten Backupdaten oder ungeprüften Git-Inhalte
+  in das endgültige Abgabepaket aufnehmen.
+
+Alle Bildinhalte sind unverändert; die einzige Bearbeitung betrifft Pfade
+und Dateinamen. Aus Sicherheitsgründen wurde WP06 nicht eingebunden.

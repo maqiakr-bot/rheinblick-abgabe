@@ -1,0 +1,97 @@
+
+===== ABSCHLIESSENDE BEWERTUNG =====
+
+OP01 - Einsatzbereich
+Das Portal ist eine lokale Testumgebung.
+Keine produktive LAN- oder Internetfreigabe vorgesehen.
+
+OP02 - Automatischer Wiederanlauf
+Docker Desktop und die Windows-Aufgabenplanung ermoeglichen
+den Wiederanlauf nach der Windows-Benutzeranmeldung.
+Ein unbeaufsichtigter Start vor der Anmeldung ist nicht nachgewiesen.
+
+OP03 - Healthchecks
+Unhealthy-Zustaende werden erkannt.
+Ein isolierter Healthcheck-Fehler loest nicht automatisch einen
+Container-Neustart aus.
+
+OP04 - Datensicherung
+Verschluesselte Backups und isolierter Restore wurden getestet.
+Regelmaessige externe Sicherung und automatische Zeitplanung
+sind fuer einen spaeteren Produktivbetrieb einzurichten.
+
+OP05 - Wiederherstellungsziele
+RPO und RTO sind Planungsziele und noch nicht durch einen
+vollstaendigen Notfalltest auf einem Ersatzgeraet nachgewiesen.
+
+OP06 - TLS
+Interne Test-CA und Serverzertifikat funktionieren.
+Zertifikatslaufzeiten regelmaessig kontrollieren.
+Nach Projektbewertung nicht mehr benoetigte Test-CA entfernen.
+
+OP07 - Versionsstand
+Aktives Nginx-Image: rheinblick/nginx-proxy:1.0.
+Version 1.1 erfolgreich getestet, anschliessend Rollback.
+WordPress-Image: 6.9.4-php8.3-apache.
+Installierte WordPress-Anwendung: 7.2.
+Versionsabweichung bei kuenftigen Updates beruecksichtigen.
+
+OP08 - Protokollierung
+Docker-Logs werden durch den JSON-File-Treiber begrenzt.
+MariaDB-Warnung bewertet am 19.12.2026, 23:41 Uhr:
+io_uring EPERM; automatischer Wechsel auf libaio nachgewiesen.
+MariaDB ready for connections, running/healthy; HTTPS 200.
+Access denied passt zum kontrollierten Negativtest F04.
+Keine Aenderung der Container-Berechtigungen oder Kernel-Konfiguration.
+Nachweis: textdateien/mariadb_warnung_nachweis.txt.
+Zentrale externe Protokollierung ist nicht eingerichtet.
+
+OP09 - Testressourcen
+Abgeschlossen am 20.12.2026: Drei Restore-Testcontainer, drei
+Testvolumes und zwei Testnetzwerke gezielt entfernt.
+Hauptportal und andere Projekte unveraendert.
+Nachweis: textdateien/testressourcen_bereinigung.txt; N99.
+
+OP10 - Sicherheit und Abgabe
+Alte lokale Sicherungskopien und temporaere Schluesseldateien
+nach erfolgreicher Sicherungspruefung gezielt bereinigen.
+Keine privaten Schluessel oder echten Passwoerter abgeben.
+
+OP11 - Dokumentation
+11 Word-Dokumente, 7 Skripte und Vortrag (20 Minuten) vorhanden.
+Praesentation in Git (797598a), Screenshot-Index in Git (8021c15).
+139 Bilder; 3 Dubletten ausgeschlossen; WP06 wegen Adressanzeige
+zurueckgestellt. Nachweise N96-N103 ergaenzt.
+Formale Pruefungsabnahme und Durchfuehrung des Vortrags stehen aus.
+Kontrollierte Abgabe vorbereitet; formale Abgabe und Pruefungsabnahme ausstehend.
+
+OP12 - Finales Backup
+Abgeschlossen am 20.12.2026: AES-256-verschluesselte Sicherung, ca. 42 MiB.
+COMPLETE vorhanden; alle vier SHA-256-Pruefsummen stimmen.
+Entschluesselungsprobe erfolgreich; Hauptportal HTTPS 200/3x healthy.
+Nachweis: textdateien/finaler_backup_nachweis.txt; N97 und N98.
+Backup bleibt geschuetzt lokal; keine echten Sicherungsdaten abgeben.
+
+OP13 - Zeitplanung
+Tatsaechliche Arbeitsstunden wurden nicht einzeln erfasst.
+Urspruengliche Planzeiten und begruendete Abweichungen bleiben
+nachvollziehbar dokumentiert.
+
+OP14 - Ubuntu-Version
+Erledigt: Ubuntu 26.04.1 LTS statt Ubuntu 24.04 LTS.
+Laut Projektbearbeiter mit dem Dozenten abgestimmt und genehmigt.
+Bestaetigt am 22.12.2026.
+
+OP15 - Git-Branch und Merge
+Erledigt am 22.12.2026.
+Branch: fix/health-port-validierung.
+Aenderungscommit: ae94248; Merge-Commit: e13910a.
+Positivtest und Negativtest erfolgreich.
+Nachweis: textdateien/git_branch_merge_nachweis.txt.
+
+OP16 - Skripttests
+Erledigt am 22.12.2026.
+Sieben Positivtests und sieben Negativtests nachgewiesen.
+Nachweis: textdateien/ap15_skripttests_gesamt.txt.
+
+===== ENDE =====

@@ -1,0 +1,81 @@
+===== AP14 AUSGANGSZUSTAND =====
+2026-12-19T19:32:12+01:00
+Ausgangsversion: rheinblick/nginx-proxy:1.0
+Zielversion: rheinblick/nginx-proxy:1.1
+Git-Ausgangscommit: 22a640b7ddbfc216bca6e7d97140bdf8f228710b
+Rueckfall-Image-ID: sha256:06d6d3a0fa8918a9174d28b1af4441c7dcb19dd99ad2aaec133020917d85f2a8
+Backup: /home/skyeredstudent/rheinblick-sicherungen/backup-20261219-051850.kLsamg
+Backup-Pruefsummen: OK
+Freier WSL-Speicher: 975753 MiB
+Alle Container: healthy
+HTTPS: 200
+===== VERSION 1.1 ERSTELLT =====
+2026-12-19T19:33:53+01:00
+Branch: update-nginx-proxy
+Aenderung: X-Content-Type-Options nosniff
+Compose-Validierung: OK
+Nginx-Syntaxtest: OK
+Update-Commit: 92c4fb2fe071775c8dde8f7e9657abbba064f289
+===== UPDATE AUF VERSION 1.1 =====
+2026-12-19T19:35:59+01:00
+Aktives Image: rheinblick/nginx-proxy:1.1
+HTTPS: erreichbar
+HTTP-Weiterleitung: 301
+Sicherheitsheader: nosniff vorhanden
+MariaDB und WordPress: unveraendert
+PDF-Pruefsumme: identisch
+Alle Container: healthy
+===== KONTROLLIERTER KONFIGURATIONSFEHLER =====
+2026-12-19T19:37:28+01:00
+Testversion: rheinblick/nginx-proxy:1.1
+Testumgebung: separater Container ohne Portfreigabe
+Fehler: ungueltige Nginx-Direktive
+Exitcode: 1
+2026/12/19 18:37:28 [emerg] 1#1: unknown directive "rheinblick_invalid_directive" in /etc/nginx/conf.d/portal.conf:37
+nginx: [emerg] unknown directive "rheinblick_invalid_directive" in /etc/nginx/conf.d/portal.conf:37
+Fehlerhafter Start erfolgreich verhindert
+Hauptportal HTTPS: 200
+Entscheidung: Kontrollierter Rollback auf Version 1.0
+===== ROLLBACK ERFOLGREICH =====
+2026-12-19T19:39:11+01:00
+Rueckfallversion: rheinblick/nginx-proxy:1.0
+Git-Branch: main
+Git-Commit: 22a640b7ddbfc216bca6e7d97140bdf8f228710b
+Urspruengliche Image-ID: identisch
+Seitenbestand: Seiten: 5 | SHA256: 0836ea2d409bba428d0fe52e060bbccaef7c3cf71488944a63322c2069728774
+PDF-Pruefsumme: identisch
+MariaDB und WordPress: unveraendert
+HTTPS: 200
+HTTP-Weiterleitung: 301
+Nginx-Logpruefung: OK
+Alle Container: healthy
+Update-Image-ID: sha256:9fabf62e159757a9b521f667a9651987570a7d78fa2e4c30f2588f3f0f8cb566
+
+===== AUTOMATISIERUNGSTESTS 2026-12-19 =====
+Skript: skripte/06_update_rollback.sh
+
+Negativtest precheck: Exitcode 2
+Positivtest precheck: Exitcode 0
+Automatisiertes Update: Exitcode 0
+Automatisierter Rollback: Exitcode 0
+Abschliessende Statuspruefung: Exitcode 0
+
+Endzustand:
+- Nginx-Image 1.0 aktiv
+- Git-Branch main
+- Alle Container healthy
+- HTTPS-Status 200
+- HTTP-Weiterleitung 301
+- WordPress, MariaDB und PDF unveraendert
+- Update-Branch update-nginx-proxy bleibt erhalten
+
+Ein einfaches docker compose pull und up reicht
+als kontrolliertes Updateverfahren nicht aus.
+Notwendig sind auch Backupkontrolle, Vorpruefungen,
+Versionierung, Funktionstests und ein Rueckfallplan.
+
+Der absichtliche Syntaxfehler wurde isoliert getestet.
+Der automatische Sicherheitsrollback bei einem
+fehlgeschlagenen Update wurde nicht separat ausgeloest.
+
+Ergebnis: Praktische Update- und Rollback-Tests bestanden.

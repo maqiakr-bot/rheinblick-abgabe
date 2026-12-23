@@ -1,0 +1,129 @@
+===== VOR HOSTNEUSTART =====
+2026-12-19T04:39:20+01:00
+
+Freitag, 27. November 2026 08:29:47
+
+
+NAME                                IMAGE                           COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+rheinblick_portal-database-1        mariadb:11.4.12                 "docker-entrypoint.s…"   database        14 minutes ago   Up 13 minutes (healthy)   3306/tcp
+rheinblick_portal-portal-1          wordpress:6.9.4-php8.3-apache   "docker-entrypoint.s…"   portal          14 minutes ago   Up 4 minutes (healthy)    80/tcp
+rheinblick_portal-reverse-proxy-1   rheinblick/nginx-proxy:1.0      "/docker-entrypoint.…"   reverse-proxy   14 minutes ago   Up 13 minutes (healthy)   127.0.0.1:80->80/tcp, 127.0.0.1:443->443/tcp
+===== NACH HOSTNEUSTART =====
+2026-12-19T04:46:16+01:00
+
+Freitag, 27. November 2026 08:29:47
+
+
+===== CONTAINER STATUS =====
+NAME                                IMAGE                           COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+rheinblick_portal-database-1        mariadb:11.4.12                 "docker-entrypoint.s…"   database        20 minutes ago   Up 20 minutes (healthy)   3306/tcp
+rheinblick_portal-portal-1          wordpress:6.9.4-php8.3-apache   "docker-entrypoint.s…"   portal          20 minutes ago   Up 11 minutes (healthy)   80/tcp
+rheinblick_portal-reverse-proxy-1   rheinblick/nginx-proxy:1.0      "/docker-entrypoint.…"   reverse-proxy   20 minutes ago   Up 20 minutes (healthy)   127.0.0.1:80->80/tcp, 127.0.0.1:443->443/tcp
+===== STARTZEITEN UND HEALTH STATUS =====
+/rheinblick_portal-database-1 | Start: 2026-12-19T03:25:22.008560644Z | Health: healthy
+/rheinblick_portal-portal-1 | Start: 2026-12-19T03:34:28.151232438Z | Health: healthy
+/rheinblick_portal-reverse-proxy-1 | Start: 2026-12-19T03:25:34.596668517Z | Health: healthy
+===== HTTPS TEST =====
+HTTP-Status: 200
+===== VOR WINDOWS NEUSTART NEUER TEST =====
+2026-12-19T20:11:47+01:00
+Windows-Bootzeit-vorher: 2026-11-27T08:29:49.0860930+01:00
+WSL-Boot-ID-vorher: e0bb0ccd-d191-4c93-8f60-ea26c1607462
+===== CONTAINER STATUS =====
+NAME                                IMAGE                           COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+rheinblick_portal-database-1        mariadb:11.4.12                 "docker-entrypoint.s…"   database        10 minutes ago   Up 10 minutes (healthy)   3306/tcp
+rheinblick_portal-portal-1          wordpress:6.9.4-php8.3-apache   "docker-entrypoint.s…"   portal          10 minutes ago   Up 10 minutes (healthy)   80/tcp
+rheinblick_portal-reverse-proxy-1   rheinblick/nginx-proxy:1.0      "/docker-entrypoint.…"   reverse-proxy   10 minutes ago   Up 10 minutes (healthy)   127.0.0.1:80->80/tcp, 127.0.0.1:443->443/tcp
+===== CONTAINER STARTZEITEN =====
+Vorher-Start-database: 2026-12-19T19:01:28.159843556Z
+Vorher-Start-portal: 2026-12-19T19:01:33.945712957Z
+Vorher-Start-reverse-proxy: 2026-12-19T19:01:41.331769893Z
+===== HTTPS TEST =====
+HTTP-Status: 200
+Docker Desktop wurde nach dem Windows-Neustart manuell geoeffnet.
+===== NACH WINDOWS NEUSTART =====
+2026-12-19T20:25:21+01:00
+Windows vorher: 2026-11-27T08:29:49.0860930+01:00
+Windows nachher: 2026-12-19T20:16:07.5000000+01:00
+Windows-Neustart nachgewiesen
+WSL-Boot-ID nachher: 6740a449-1e53-4183-b00f-e298c16b58ac
+===== DOCKER BEREITSCHAFT PRUEFEN =====
+===== AUTOMATISCHEN WIEDERANLAUF PRUEFEN =====
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+Warte auf gesunde Container...
+===== FEHLER NACH WINDOWS NEUSTART =====
+2026-12-19T20:32:13+01:00
+Windows-Neustart nachgewiesen
+Restart-Policy: unless-stopped
+/rheinblick_portal-database-1 | Exitcode: 127 | Fehler: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: failed to fulfil mount request: open /run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/7ba39198621bb3073447e6240e634e32c009f3c01307c11ed1ab6d7ad70c1767: no such file or directory
+/rheinblick_portal-portal-1 | Exitcode: 127 | Fehler: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: failed to fulfil mount request: open /run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/1308883b41578c08d053824a5637bb75b6be7c88e2f49132082e04ac9f3e3037: no such file or directory
+/rheinblick_portal-reverse-proxy-1 | Exitcode: 127 | Fehler: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting "/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/cc405d14a96246f9e858f648fec9eff0295c9e3000a20880acb1ef936f63602e" to rootfs at "/etc/nginx/health-ca.crt": mount src=/run/desktop/mnt/host/wsl/docker-desktop-bind-mounts/Ubuntu/cc405d14a96246f9e858f648fec9eff0295c9e3000a20880acb1ef936f63602e, dst=/etc/nginx/health-ca.crt, dstFd=/proc/thread-self/fd/14, flags=MS_BIND|MS_REC: not a directory: Are you trying to mount a directory onto a file (or vice-versa)? Check if the specified host path exists and is the expected type
+===== MANUELLE WIEDERHERSTELLUNG =====
+2026-12-19T20:32:36+01:00
+Alle Bind-Mount-Quelldateien vorhanden
+Container mit force-recreate wiederhergestellt
+Volume-Metadaten unveraendert
+Health Report bestanden
+===== AUTOSTART WIEDERHOLUNGSTEST VOR NEUSTART =====
+2026-12-19T20:46:28+01:00
+Windows-Bootzeit-vorher: 2026-12-19T20:16:07.5000000+01:00
+Vorher-Start-database: 2026-12-19T19:32:15.706617089Z
+Vorher-Start-portal: 2026-12-19T19:32:21.458167452Z
+Vorher-Start-reverse-proxy: 2026-12-19T19:32:28.371680317Z
+Windows-Aufgabe: RheinblickPortalAutostart
+Manueller Aufgabentest: Exitcode 0
+
+===== ERFOLGREICHER AUTOSTART WIEDERHOLUNGSTEST =====
+Datum: 2026-12-19
+Windows-Startzeit: 20:47:54
+Windows-Aufgabenstart: 20:48:10
+Aufgabe: RheinblickPortalAutostart
+Aufgabenergebnis: 0
+Aufgabe nach Neustart: True
+Automatische Wiederherstellung: erfolgreich
+Alle Container: healthy
+HTTPS: 200
+
+Massnahme:
+Windows-Aufgabenplanung mit Anmeldetrigger,
+WSL-Bereitschaftspruefung und gezielter
+Wiederherstellung bei WSL-Bind-Mount-Fehlern.
+
+Die Restart-Policy unless-stopped bleibt erhalten.
+Die Windows-Aufgabe arbeitet nach Benutzeranmeldung.
+Die Wiederherstellung erfolgt ohne Volume-Loeschung.
+Docker Desktop beim Wiederholungstest automatisch gestartet (vom Projektbearbeiter bestaetigt).

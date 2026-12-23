@@ -1,0 +1,31 @@
+===== TESTRESSOURCEN BEREINIGEN =====
+2026-12-20T00:49:03+01:00
+rheinblick_restore_20261219052611_33832-reverse-proxy-1
+rheinblick_restore_20261219052611_33832-portal-1
+rheinblick_restore_20261219052611_33832-database-1
+rheinblick_restore_20261219052611_33832_frontend_net
+rheinblick_restore_20261219052611_33832_backend_net
+rheinblick_restore_20261219052611_33832_mariadb_data
+rheinblick_restore_20261219052611_33832_wordpress_data
+rheinblick_restore_20261219052611_33832_nginx_logs
+===== VERBLEIBENDE CONTAINER =====
+CONTAINER ID   IMAGE                           COMMAND                  CREATED       STATUS                   PORTS                                          NAMES
+44fcdd8064fc   rheinblick/nginx-proxy:1.0      "/docker-entrypoint.…"   4 hours ago   Up 4 hours (healthy)     127.0.0.1:80->80/tcp, 127.0.0.1:443->443/tcp   rheinblick_portal-reverse-proxy-1
+f555acf4ccd9   wordpress:6.9.4-php8.3-apache   "docker-entrypoint.s…"   4 hours ago   Up 3 minutes (healthy)   80/tcp                                         rheinblick_portal-portal-1
+aa27a946177f   mariadb:11.4.12                 "docker-entrypoint.s…"   4 hours ago   Up 4 hours (healthy)     3306/tcp                                       rheinblick_portal-database-1
+===== VERBLEIBENDE VOLUMES =====
+DRIVER    VOLUME NAME
+local     53e663b87965233b7e977f57942e1f10b4411c04e613bc3599ef4104dc1708ea
+local     compose-mini-projekt_mini_db_data
+local     compose-volume-uebung_webdaten
+local     rheinblick_portal_mariadb_data
+local     rheinblick_portal_nginx_logs
+local     rheinblick_portal_wordpress_data
+===== VERBLEIBENDE NETZWERKE =====
+NETWORK ID     NAME                             DRIVER    SCOPE
+a69e77017b38   bridge                           bridge    local
+e0d10fd53dc7   host                             host      local
+a3abf3142a64   none                             null      local
+8cfbdd905af3   rheinblick_portal_backend_net    bridge    local
+e6e9ad919089   rheinblick_portal_frontend_net   bridge    local
+===== BEREINIGUNG ABGESCHLOSSEN =====
